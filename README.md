@@ -96,6 +96,7 @@ The original (Chinese UI) screens are available in [`README.zh.md`](README.zh.md
 git clone https://github.com/niyy7/artex-global.git
 cd artex-global
 cp .env.example .env          # set POSTGRES_PASSWORD; ANTHROPIC_API_KEY is optional
+# First confirm that ghcr.io/niyy7/artex-global:latest has been published; see DEPLOYMENT.md.
 docker compose up -d          # brings up the artex image + postgres together
 # → open http://localhost:8787 (on first visit, set the admin password at /setup)
 #   /setup asks for the setup token printed in the startup log: docker compose logs artex | grep -F '[auth]'
