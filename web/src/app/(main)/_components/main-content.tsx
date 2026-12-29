@@ -69,7 +69,7 @@ export function MainContent({ children }: { children: ReactNode }) {
           </div>
           <div className="flex items-center gap-2">
             {version && (
-              <span className="hidden font-medium text-muted-foreground text-xs tabular-nums sm:inline">
+              <span className="font-medium text-muted-foreground text-xs tabular-nums" data-mobile-hide-version>
                 {t("version", { version })}
               </span>
             )}
@@ -80,7 +80,7 @@ export function MainContent({ children }: { children: ReactNode }) {
           </div>
         </div>
       </header>
-      <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden p-3 has-data-[content-padding=false]:p-0 sm:p-4 md:p-6 md:has-data-[content-padding=false]:p-0">
+      <div className="min-h-0 min-w-0 flex-1 overflow-x-hidden p-4 has-data-[content-padding=false]:p-0 md:p-6 md:has-data-[content-padding=false]:p-0" data-mobile-content>
         {children}
       </div>
     </>
