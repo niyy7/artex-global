@@ -282,3 +282,61 @@ html {
     -webkit-print-color-adjust: exact;
   }
 }
+
+
+/* Mobile viewport safeguards. Keep wide data/code panels scrollable without
+   allowing them to widen the entire application. */
+@media (max-width: 767px) {
+  html,
+  body {
+    inline-size: 100%;
+    max-inline-size: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    min-block-size: 100dvh;
+  }
+
+  img,
+  video,
+  canvas,
+  iframe {
+    max-inline-size: 100%;
+  }
+
+  pre {
+    max-inline-size: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+
+  input,
+  select,
+  textarea {
+    max-inline-size: 100%;
+  }
+
+  [data-slot="sidebar-inset"] {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  [data-slot="table-container"],
+  .overflow-x-auto {
+    max-inline-size: 100%;
+    overscroll-behavior-inline: contain;
+  }
+}
+
+/* Respect the operating system accessibility preference. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
