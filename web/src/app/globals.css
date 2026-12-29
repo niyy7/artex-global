@@ -283,7 +283,6 @@ html {
   }
 }
 
-
 /* Mobile viewport safeguards. Keep wide data/code panels scrollable without
    allowing them to widen the entire application. */
 @media (max-width: 767px) {
@@ -340,7 +339,6 @@ html {
     transition-duration: 0.01ms !important;
   }
 }
-
 
 /* Mobile layout overrides use data attributes so the upstream utility-class
    conventions remain intact and the desktop layout is unchanged. */
