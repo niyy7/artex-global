@@ -218,7 +218,7 @@ public class MainActivity extends AppCompatActivity {
         }
         String scheme = uri.getScheme();
         String host = uri.getHost();
-        return "https".equalsIgnoreCase(scheme);
+        return "https".equalsIgnoreCase(scheme)
             && host != null
             && !host.trim().isEmpty()
             && uri.getUserInfo() == null
