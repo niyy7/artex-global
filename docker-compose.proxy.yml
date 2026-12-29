@@ -1,0 +1,21 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      ARTEX_DOMAIN: ${ARTEX_DOMAIN:?Set ARTEX_DOMAIN in .env before starting the HTTPS proxy}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      artex:
+        condition: service_started
+
+volumes:
+  caddy_data:
+  caddy_config:
