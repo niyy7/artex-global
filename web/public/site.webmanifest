@@ -1,0 +1,13 @@
+{
+  "id": "/",
+  "name": "ARTEX Global",
+  "short_name": "ARTEX",
+  "description": "ARTEX Global security console",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090d16",
+  "theme_color": "#0b1424",
+  "icons": [{ "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
