@@ -286,6 +286,10 @@ public final class MainActivity extends Activity {
                 + (uri.getPort() >= 0 ? ":" + uri.getPort() : ""));
     }
 
+    private boolean isValidServerUrl(String value) {
+        return normalizeServerUrl(value) != null;
+    }
+
     private String normalizeServerUrl(String value) {
         try {
             URI uri = new URI(value);
