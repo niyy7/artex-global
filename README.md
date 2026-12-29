@@ -93,13 +93,19 @@ The original (Chinese UI) screens are available in [`README.zh.md`](README.zh.md
 > **Image:** the `artex` service in `docker-compose.yml` pulls `ghcr.io/niyy7/artex-global`, the global-edition image this repository publishes to GitHub Container Registry on every release tag (`v*`). The default tag is `latest` (the most recent release); set `ARTEX_TAG` in `.env` to pin a specific release. Upstream's original image `autumn27/artex` has been taken down from Docker Hub and is no longer used.
 
 ```bash
-git clone https://github.com/jiwoochris/artex-global.git
+git clone https://github.com/niyy7/artex-global.git
 cd artex-global
 cp .env.example .env          # set POSTGRES_PASSWORD; ANTHROPIC_API_KEY is optional
 docker compose up -d          # brings up the artex image + postgres together
 # → open http://localhost:8787 (on first visit, set the admin password at /setup)
 #   /setup asks for the setup token printed in the startup log: docker compose logs artex | grep -F '[auth]'
 ```
+
+
+
+### Mobile app and HTTPS deployment
+
+The Android WebView client is built by the **Android APK** GitHub Actions workflow; download the `artex-global-android-debug` artifact from a successful run on the branch you want to test. It connects to a separately hosted ARTEX server and requires a valid HTTPS certificate. See [DEPLOYMENT.md](DEPLOYMENT.md) for a Docker Compose + Caddy HTTPS setup. The APK is a debug build for personal testing, not a Play Store release.
 
 The image bundles common tools (ripgrep, curl, vim, npm, nmap, and more), and when brought up with compose, `./skills` and `./data` are bind-mounted to the host and survive container recreation.
 
