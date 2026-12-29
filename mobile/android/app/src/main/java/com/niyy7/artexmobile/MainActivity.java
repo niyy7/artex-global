@@ -184,7 +184,7 @@ public class MainActivity extends AppCompatActivity {
 
         AlertDialog dialog = new AlertDialog.Builder(this)
             .setTitle("Conectar ao servidor ARTEX")
-            .setMessage("Informe o endereço HTTPS da sua instância. HTTP só é aceito para IPs locais da sua rede.")
+            .setMessage("Informe o endereço HTTPS da sua instância, com certificado válido.")
             .setView(box)
             .setNegativeButton(serverUrl == null ? "Cancelar" : "Fechar", null)
             .setPositiveButton("Conectar", null)
@@ -193,7 +193,7 @@ public class MainActivity extends AppCompatActivity {
         dialog.setOnShowListener(ignored -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String candidate = field.getText().toString().trim();
             if (!isAllowedServer(candidate)) {
-                field.setError("Use HTTPS ou endereço HTTP local (localhost / IP privado).");
+                field.setError("Use um endereço HTTPS válido com certificado confiável.");
                 return;
             }
             serverUrl = stripTrailingSlash(candidate);
