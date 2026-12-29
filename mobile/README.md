@@ -17,7 +17,7 @@ You can change the server address from the Android app menu.
 
 ## Server requirement
 
-The Android client is not a hosted server. ARTEX still requires its Go service and PostgreSQL database. Deploy this repository with its Docker Compose configuration on a server you control, then use its HTTPS address here. For HTTP development on a private LAN, the app accepts only localhost and RFC1918 IPv4 addresses (10/8, 172.16/12, 192.168/16).
+The Android client is not a hosted server. ARTEX still requires its Go service and PostgreSQL database. Deploy this repository with its Docker Compose configuration on a server you control, then use its HTTPS address here. The Android wrapper requires HTTPS and rejects invalid certificates. Configure a TLS reverse proxy in front of the ARTEX service; do not disable certificate validation or expose the backend directly over public HTTP.
 
 Do not expose the initial setup endpoint publicly before setting an administrator password. Prefer HTTPS, a private VPN, and a firewall.
 
