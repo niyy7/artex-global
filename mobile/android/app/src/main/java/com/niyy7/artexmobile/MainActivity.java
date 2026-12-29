@@ -218,24 +218,12 @@ public class MainActivity extends AppCompatActivity {
         }
         String scheme = uri.getScheme();
         String host = uri.getHost();
-        if (host == null || uri.getUserInfo() != null || uri.getQuery() != null || uri.getFragment() != null) return false;
-        if ("https".equalsIgnoreCase(scheme)) return true;
-        if (!"http".equalsIgnoreCase(scheme)) return false;
-
-        String h = host.toLowerCase();
-        if (h.equals("localhost") || h.endsWith(".localhost") || h.equals("127.0.0.1")) return true;
-        String[] parts = h.split("\\.");
-        if (parts.length != 4) return false;
-        try {
-            int a = Integer.parseInt(parts[0]);
-            int b = Integer.parseInt(parts[1]);
-            int c = Integer.parseInt(parts[2]);
-            int d = Integer.parseInt(parts[3]);
-            if (a < 0 || a > 255 || b < 0 || b > 255 || c < 0 || c > 255 || d < 0 || d > 255) return false;
-            return a == 10 || a == 192 && b == 168 || a == 172 && b >= 16 && b <= 31;
-        } catch (NumberFormatException ex) {
-            return false;
-        }
+        return "https".equalsIgnoreCase(scheme)
+            && host != null
+            && !host.trim().isEmpty()
+            && uri.getUserInfo() == null
+            && uri.getQuery() == null
+            && uri.getFragment() == null;
     }
 
     @Override
