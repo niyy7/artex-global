@@ -69,7 +69,7 @@ export default function SetupPage() {
   if (checking) return null;
 
   return (
-    <div className="flex h-dvh">
+    <div className="flex h-dvh" data-auth-layout>
       {/* Left panel */}
       <div className="hidden flex-col items-center justify-center bg-primary p-12 text-center lg:flex lg:w-1/3">
         <div className="relative flex items-center justify-center">
@@ -82,8 +82,8 @@ export default function SetupPage() {
       </div>
 
       {/* Right panel */}
-      <div className="flex w-full items-center justify-center bg-background p-8 lg:w-2/3">
-        <div className="w-full max-w-md space-y-10 py-24 lg:py-32">
+      <div className="flex w-full items-center justify-center bg-background p-8 lg:w-2/3" data-auth-panel>
+        <div className="w-full max-w-md space-y-10 py-24 lg:py-32" data-auth-content>
           <div className="space-y-4 text-center">
             <h2 className="text-2xl font-medium tracking-tight">
               {unavailable ? t("setup.unavailableTitle") : t("setup.title")}

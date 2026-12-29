@@ -17,6 +17,16 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: APP_CONFIG.meta.title,
   description: APP_CONFIG.meta.description,
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: [{ url: "/logo.svg", type: "image/svg+xml" }],
+    apple: "/logo.png",
+  },
+  appleWebApp: {
+    capable: true,
+    title: "ARTEX",
+    statusBarStyle: "black-translucent",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

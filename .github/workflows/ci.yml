@@ -21,6 +21,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate Docker Compose (server + HTTPS proxy)
+        env:
+          POSTGRES_PASSWORD: ci-validation-only
+          ARTEX_DOMAIN: artex.example.invalid
+        run: docker compose -f docker-compose.yml -f docker-compose.proxy.yml config > /dev/null
       - uses: actions/setup-go@v5
         with:
           go-version: "1.26"
