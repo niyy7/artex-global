@@ -8,8 +8,8 @@ android {
 
     defaultConfig {
         applicationId = "com.niyy7.artexglobal"
-        minSdk = 24
-        targetSdk = 35
+        minSdk = 27
+        targetSdk = 34
         versionCode = 1
         versionName = "0.3.15"
     }
