@@ -31,7 +31,7 @@ cp .env.example .env
 
 Edit `.env` on the host. Set at least:
 
-- `POSTGRES_PASSWORD`: a unique, long random password.
+- `POSTGRES_PASSWORD`: a unique 32-byte random hexadecimal password (the Compose DSN embeds this value in a URL).
 - `ARTEX_ADMIN_PASSWORD`: a private administrator password of at least 8 characters.
 - `ARTEX_DOMAIN`: the DNS name pointing to this host.
 - `ARTEX_TAG`: a tag that has already been published to GHCR.
