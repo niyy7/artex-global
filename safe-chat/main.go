@@ -50,10 +50,10 @@ func main() {
  ctx,cancel:=context.WithTimeout(context.Background(),20*time.Second); defer cancel()
  db,err:=pgxpool.New(ctx,dsn); if err!=nil { log.Fatal("database configuration failed") }; defer db.Close()
  if err=db.Ping(ctx); err!=nil { log.Fatal("database connection failed") }
- schema:=``CREATE TABLE IF NOT EXISTS safe_chat_users(id BIGSERIAL PRIMARY KEY,username TEXT NOT NULL UNIQUE,password_hash TEXT NOT NULL,created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
+ schema:=`CREATE TABLE IF NOT EXISTS safe_chat_users(id BIGSERIAL PRIMARY KEY,username TEXT NOT NULL UNIQUE,password_hash TEXT NOT NULL,created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
  CREATE TABLE IF NOT EXISTS safe_chat_settings(user_id BIGINT PRIMARY KEY REFERENCES safe_chat_users(id) ON DELETE CASCADE,provider TEXT NOT NULL DEFAULT 'openai-compatible',base_url TEXT NOT NULL DEFAULT 'https://api.openai.com/v1',model TEXT NOT NULL DEFAULT '',api_key_enc TEXT NOT NULL DEFAULT '',updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
  CREATE TABLE IF NOT EXISTS safe_chat_messages(id BIGSERIAL PRIMARY KEY,user_id BIGINT NOT NULL REFERENCES safe_chat_users(id) ON DELETE CASCADE,role TEXT NOT NULL CHECK(role IN ('user','assistant')),content TEXT NOT NULL,created_at TIMESTAMPTZ NOT NULL DEFAULT NOW());
- CREATE INDEX IF NOT EXISTS safe_chat_messages_user_id_id_idx ON safe_chat_messages(user_id,id DESC);``
+ CREATE INDEX IF NOT EXISTS safe_chat_messages_user_id_id_idx ON safe_chat_messages(user_id,id DESC);`
  if _,err=db.Exec(ctx,schema); err!=nil { log.Fatal("database schema setup failed") }
  a:=&app{db:db,sessionKey:[]byte(secret),encKey:sha256.Sum256([]byte(enc)),bootstrap:bootstrap,client:&http.Client{Timeout:75*time.Second}}
  mux:=http.NewServeMux()
@@ -128,7 +128,7 @@ func uid(r *http.Request)int64{id,_:=r.Context().Value(uidKey).(int64);return id
 func(a *app)logout(w http.ResponseWriter,r *http.Request){http.SetCookie(w,&http.Cookie{Name:"artx_session",Value:"",Path:"/",HttpOnly:true,Secure:true,SameSite:http.SameSiteStrictMode,MaxAge:-1});write(w,200,map[string]bool{"ok":true})}
 func(a *app)me(w http.ResponseWriter,r *http.Request){var name string;if a.db.QueryRow(r.Context(),"SELECT username FROM safe_chat_users WHERE id=$1",uid(r)).Scan(&name)!=nil{fail(w,401,"Conta não encontrada.");return};write(w,200,map[string]string{"username":name})}
 func(a *app)messages(w http.ResponseWriter,r *http.Request){
- q:=``SELECT role,content,created_at FROM (SELECT id,role,content,created_at FROM safe_chat_messages WHERE user_id=$1 ORDER BY id DESC LIMIT 100) recent ORDER BY id ASC``
+ q:=`SELECT role,content,created_at FROM (SELECT id,role,content,created_at FROM safe_chat_messages WHERE user_id=$1 ORDER BY id DESC LIMIT 100) recent ORDER BY id ASC`
  rows,err:=a.db.Query(r.Context(),q,uid(r));if err!=nil{fail(w,500,"Não foi possível carregar o histórico.");return};defer rows.Close()
  out:=make([]map[string]any,0,100);for rows.Next(){var role,content string;var when time.Time;if rows.Scan(&role,&content,&when)!=nil{fail(w,500,"Não foi possível ler o histórico.");return};out=append(out,map[string]any{"role":role,"content":content,"created_at":when})};write(w,200,map[string]any{"messages":out})
 }
@@ -151,7 +151,7 @@ func(a *app)saveSettings(w http.ResponseWriter,r *http.Request){
  if err!=nil&&!errors.Is(err,pgx.ErrNoRows){fail(w,500,"Não foi possível atualizar as configurações.");return}
  if in.APIKey!=""{if len(in.APIKey)>4096{fail(w,400,"Chave muito longa.");return};encrypted,err=a.encrypt(in.APIKey);if err!=nil{fail(w,500,"Não foi possível proteger a chave.");return}}
  if encrypted==""{fail(w,400,"Informe a chave de API do provedor.");return}
- q:=``INSERT INTO safe_chat_settings(user_id,provider,base_url,model,api_key_enc,updated_at) VALUES($1,$2,$3,$4,$5,NOW()) ON CONFLICT(user_id) DO UPDATE SET provider=EXCLUDED.provider,base_url=EXCLUDED.base_url,model=EXCLUDED.model,api_key_enc=EXCLUDED.api_key_enc,updated_at=NOW()``
+ q:=`INSERT INTO safe_chat_settings(user_id,provider,base_url,model,api_key_enc,updated_at) VALUES($1,$2,$3,$4,$5,NOW()) ON CONFLICT(user_id) DO UPDATE SET provider=EXCLUDED.provider,base_url=EXCLUDED.base_url,model=EXCLUDED.model,api_key_enc=EXCLUDED.api_key_enc,updated_at=NOW()`
  if _,err=a.db.Exec(r.Context(),q,uid(r),in.Provider,in.BaseURL,in.Model,encrypted);err!=nil{fail(w,500,"Não foi possível salvar a configuração.");return};write(w,200,map[string]bool{"ok":true,"api_key_set":true})
 }
 func isPrivate(host string)bool{if strings.EqualFold(host,"localhost")||strings.HasSuffix(strings.ToLower(host),".local"){return true};ip:=net.ParseIP(host);return ip!=nil&&(ip.IsPrivate()||ip.IsLoopback()||ip.IsLinkLocalUnicast()||ip.IsUnspecified())}
@@ -163,7 +163,7 @@ func(a *app)chat(w http.ResponseWriter,r *http.Request){
  if err!=nil||encrypted==""{fail(w,412,"Configure seu provedor de IA nas configurações antes de conversar.");return}
  key,err:=a.decrypt(encrypted);if err!=nil{fail(w,500,"Não foi possível abrir a chave salva.");return}
  var msgID int64;if err=a.db.QueryRow(r.Context(),"INSERT INTO safe_chat_messages(user_id,role,content) VALUES($1,'user',$2) RETURNING id",uid(r),in.Message).Scan(&msgID);err!=nil{fail(w,500,"Não foi possível salvar a mensagem.");return}
- q:=``SELECT role,content FROM (SELECT id,role,content FROM safe_chat_messages WHERE user_id=$1 AND id<=$2 ORDER BY id DESC LIMIT 24) recent ORDER BY id ASC``
+ q:=`SELECT role,content FROM (SELECT id,role,content FROM safe_chat_messages WHERE user_id=$1 AND id<=$2 ORDER BY id DESC LIMIT 24) recent ORDER BY id ASC`
  rows,err:=a.db.Query(r.Context(),q,uid(r),msgID);if err!=nil{fail(w,500,"Não foi possível recuperar o contexto.");return};history:=make([]chatMessage,0,24)
  for rows.Next(){var m chatMessage;if rows.Scan(&m.Role,&m.Content)!=nil{rows.Close();fail(w,500,"Contexto inválido.");return};history=append(history,m)};rows.Close()
  ctx,cancel:=context.WithTimeout(r.Context(),70*time.Second);defer cancel();answer,err:=a.ask(ctx,provider,base,model,key,history)
